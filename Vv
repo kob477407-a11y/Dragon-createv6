@@ -1,0 +1,20 @@
+local StarterGui = game:GetService("StarterGui")
+StarterGui:SetCore("SendNotification", {
+    Title = "Anti-Kick Camera",
+    Text = "Nhích camera ẩn sau mỗi 10 phút!",
+    Duration = 5
+})
+
+task.spawn(function()
+    while true do
+        task.wait(600) -- Chờ 10 phút
+        local camera = workspace.CurrentCamera
+        if camera then
+            -- Nhích nhẹ góc camera sang phải rồi trả về vị trí cũ ngay lập tức
+            camera.CFrame = camera.CFrame * CFrame.Angles(0, math.rad(0.1), 0)
+            task.wait(0.1)
+            camera.CFrame = camera.CFrame * CFrame.Angles(0, math.rad(-0.1), 0)
+            print("Đã nhích nhẹ Camera ngầm để chống AFK!")
+        end
+    end
+end)
